@@ -73,7 +73,9 @@ export default async function handler(req, res) {
   const okAud = claims.aud === cid;
   const okIss = claims.iss === "https://accounts.google.com" || claims.iss === "accounts.google.com";
   const okExp = Number(claims.exp || 0) * 1000 > Date.now() - 60000;
-  if (!okAud || !okIss || !okExp || !claims.sub || !claims.email) {
+  // An address Google has not verified proves nothing about who owns it.
+  const okEmail = claims.email_verified === true || claims.email_verified === "true";
+  if (!okAud || !okIss || !okExp || !claims.sub || !claims.email || !okEmail) {
     res.status(401).send("Google sign-in could not be verified.");
     return;
   }
@@ -81,6 +83,7 @@ export default async function handler(req, res) {
   const profile = {
     sub: String(claims.sub),
     email: String(claims.email),
+    email_verified: true,
     name: String(claims.name || ""),
     picture: String(claims.picture || ""),
   };

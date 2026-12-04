@@ -13,8 +13,11 @@ export default async function handler(req, res) {
   }
   const body = typeof req.body === "object" && req.body ? req.body : {};
   const sub = String(body.sub || "");
-  const version = String(body.appVersion || "").slice(0, 32);
-  const platform = String(body.platform || "").slice(0, 32);
+  // This endpoint is unauthenticated; whatever it stores is shown in the
+  // registry, so only a plain version / platform token is ever kept.
+  const plain = (v) => (/^[\w.+-]{1,32}$/.test(String(v || "")) ? String(v) : "");
+  const version = plain(body.appVersion);
+  const platform = plain(body.platform);
   if (!/^\d{5,32}$/.test(sub)) {
     res.status(400).json({ ok: false });
     return;
