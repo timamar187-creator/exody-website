@@ -3,8 +3,8 @@
  * anchor + aperture mask, section connectors, corner marks, text reveals,
  * printed captions, loader, rulers.  One requestAnimationFrame drives it all.
  */
-import { createBubble } from './bubble.js?v=mxnb097g';
-import { createRouterHero } from './router-hero.js?v=mxnb097g';
+import { createBubble } from './bubble.js?v=mxor9ygi';
+import { createRouterHero } from './router-hero.js?v=mxor9ygi';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -499,8 +499,14 @@ function filmInit() {
     const el = $('.film', c);
     if (!el) return;
     const cv = $('canvas', el);
+    const v = $('video', el);
+    // Keep the last rendered frame until playback actually starts.
+    v?.addEventListener('playing', () => {
+      if (film.cases[i].live && !v.paused) el.classList.add('is-live');
+    });
+    v?.addEventListener('error', () => el.classList.remove('is-live'));
     film.cases[i] = {
-      el, cv, v: $('video', el), ctx: cv.getContext('2d'),
+      el, cv, v, ctx: cv.getContext('2d'),
       n: Number(el.dataset.frames || 0), seq: el.dataset.seq || '',
       imgs: [], cur: -1, live: false,
     };
@@ -533,14 +539,15 @@ function filmScrub(i, local) {
   const t = clamp(local / 0.6, 0, 1);
   if (f.rhero) { f.rhero.scrub(t); f.rhero.setLive(t >= 1); f.live = t >= 1; return; }
   if (t >= 1) {
-    if (!f.live) {
-      f.live = true; f.el.classList.add('is-live');
+    if (f.cur !== f.n - 1) filmDraw(f, f.n - 1);
+    if (f.v && !f.live) {
+      f.live = true;
       try { f.v.currentTime = 0; } catch (e) {}
       f.v.play().catch(() => {});
     }
     return;
   }
-  if (f.live) { f.live = false; f.el.classList.remove('is-live'); f.v.pause(); }
+  if (f.live) { f.live = false; f.el.classList.remove('is-live'); f.v?.pause(); }
   // The phone's turn is rendered with an ease-out, so the scroll walks the
   // frames with an ease-in: the rotation reads even across the scroll.
   const ease = Number(f.el.dataset.ease || 1);
@@ -558,7 +565,7 @@ function filmSequence(i) {
   f.seqT0 = performance.now();
   f.seqOn = true;
   if (f.rhero) { f.rhero.setLive(false); f.live = false; return; }
-  if (f.live) { f.live = false; f.el.classList.remove('is-live'); f.v.pause(); }
+  if (f.live) { f.live = false; f.el.classList.remove('is-live'); f.v?.pause(); }
 }
 function filmTick(now) {
   const f = film.cases[work.idx];
@@ -572,7 +579,7 @@ function filmPause(cur) {
     if (!f || work.cases[i] === cur) return;
     if (f.rhero) { f.rhero.setLive(false); f.rhero.stop(); f.live = false; return; }
     if (f.live) { f.live = false; f.el.classList.remove('is-live'); }
-    f.v.pause();
+    f.v?.pause();
   });
 }
 filmInit();
