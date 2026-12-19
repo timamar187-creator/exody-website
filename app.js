@@ -3,8 +3,8 @@
  * anchor + aperture mask, section connectors, corner marks, text reveals,
  * printed captions, loader, rulers.  One requestAnimationFrame drives it all.
  */
-import { createBubble } from './bubble.js?v=mxpt3lsn';
-import { createRouterHero } from './router-hero.js?v=mxpt3lsn';
+import { createBubble } from './bubble.js?v=mxui1mb0';
+import { createRouterHero } from './router-hero.js?v=mxui1mb0';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
