@@ -3,9 +3,9 @@
  * anchor + aperture mask, section connectors, corner marks, text reveals,
  * printed captions, loader, rulers.  One requestAnimationFrame drives it all.
  */
-import { createBubble } from './bubble.js?v=mxz5akg3';
-import { createPilotHero } from './pilot-hero.js?v=mxz5akg3';
-import { createAssistantHero } from './assistant-hero.js?v=mxz5akg3';
+import { createBubble } from './bubble.js?v=mxz6qk8d';
+import { createPilotHero } from './pilot-hero.js?v=mxz6qk8d';
+import { createAssistantHero } from './assistant-hero.js?v=mxz6qk8d';
 const HEROES = { pilot: createPilotHero, assistant: createAssistantHero };
 
 const $ = (s, r = document) => r.querySelector(s);
