@@ -19,17 +19,26 @@
   <div class="frame">
 
 <h1>Privacy Policy</h1>
-  <p class="date">Effective date: August 17, 2026</p>
+  <p class="date">Effective date: December 22, 2026</p>
 
-  <p>Exody is a <strong>local-first</strong> AI workbench. It runs on your Mac, stores your data on your Mac, and communicates directly with model providers (Anthropic, Google, OpenAI, Kimi, xAI, DeepSeek, or a local Ollama server) using credentials you supply. We do not operate a cloud service that processes your prompts or code.</p>
+  <p>Exody is a <strong>local-first</strong> AI workbench. It runs on your Mac, stores your data on your Mac, and communicates directly with model providers (Anthropic, Google, OpenAI, Kimi, xAI, DeepSeek, or a local Ollama server) using credentials you supply. We do not operate a cloud service that processes your prompts or code. This policy covers the Exody app for Mac, the Exody app for iPhone and iPad, and this website.</p>
 
   <h2>What we do not collect</h2>
   <ul>
-    <li>We do not see, store, or process your code, prompts, or terminal output.</li>
-    <li>We do not run analytics, telemetry, or tracking scripts inside the app.</li>
-    <li>We do not maintain user accounts or passwords on our servers.</li>
+    <li>We do not see, store, or process your code, prompts, conversations, files, or terminal output.</li>
+    <li>We do not run analytics, advertising, or tracking scripts inside the apps, and we do not track you across other apps or websites.</li>
+    <li>We do not store passwords or API keys on our servers.</li>
     <li>We do not sell or share data with third parties for advertising or profiling.</li>
   </ul>
+
+  <h2>What we do collect</h2>
+  <p>The Mac app asks you to sign in with Google once. From that sign-in we keep a small account record:</p>
+  <ul>
+    <li>Your Google account identifier, email address, name, and profile picture address.</li>
+    <li>When the account was created and last used, how many times the app was opened, and the app version and Mac type (for example <code class="font-mono">darwin-arm64</code>) it last reported.</li>
+    <li>A random identifier for each Mac you install Exody on, used only to give that Mac its own remote address (see below).</li>
+  </ul>
+  <p>We use this record to know who uses Exody, to limit abuse of the remote-address service, and to contact you about the product if needed. We never receive your Google password. To have your account record deleted, email <a href="mailto:hello@exody.ai">hello@exody.ai</a>.</p>
 
   <h2>What lives on your machine</h2>
   <p>All session history, settings, API keys, and the cost ledger are stored locally in <code class="font-mono">~/Library/Application Support/Exody/</code> and are never transmitted to us.</p>
@@ -37,11 +46,26 @@
   <h2>Model providers</h2>
   <p>When you use Exody with your own API keys, requests are sent directly from your Mac to the provider you choose. The provider's privacy policy applies to that traffic. We are not a party to those requests.</p>
 
-  <h2>Website</h2>
-  <p>This website (exody.ai) is a static landing page. It does not use cookies, analytics pixels, or tracking beacons. The site loads fonts from Google Fonts; Google may see your IP address when requesting the font files. If you email us at <a href="mailto:hello@exody.ai">hello@exody.ai</a>, we receive only the content you choose to send.</p>
+  <h2>The iPhone and iPad app</h2>
+  <p>The mobile app is a remote control for Exody on your own Mac. It has no account of its own and sends nothing to Exody servers.</p>
+  <ul>
+    <li><strong>Pairing.</strong> You pair by scanning a code shown on your Mac. The pairing address and token are stored in the device Keychain.</li>
+    <li><strong>Camera and photos.</strong> Used to scan the pairing code and to attach pictures you choose to a task. Attachments go to your Mac.</li>
+    <li><strong>Microphone and speech recognition.</strong> Used for voice chat and dictation when you start them. Audio is sent to your Mac and, if you enabled a voice provider there (for example ElevenLabs or OpenAI), to that provider under its own privacy policy. The optional "Hey Exo" detection runs on the device.</li>
+    <li><strong>Notifications.</strong> If you allow them, the app gives your Mac a push token so it can tell you when a run finishes. Notifications are delivered through Expo's and Apple's push services; they carry a short title and message.</li>
+  </ul>
 
-  <h2>Mobile bridge</h2>
-  <p>The mobile companion communicates with your Mac over your local Wi-Fi or a Cloudflare tunnel you explicitly configure. Session data never transits through Exody servers.</p>
+  <h2>Reaching your Mac from anywhere</h2>
+  <p>On the same Wi-Fi, the phone talks to your Mac directly. Away from it, the connection goes through a Cloudflare tunnel that the Mac app sets up, at an address under exody.ai reserved for your Mac. The traffic is encrypted and passes through Cloudflare's network on its way to your Mac; it does not pass through or get stored on Exody servers. You can switch remote access off in Settings &rsaquo; Phone.</p>
+
+  <h2>Updates</h2>
+  <p>The Mac app checks GitHub for new versions and downloads them from there. GitHub sees your IP address when it does.</p>
+
+  <h2>Website</h2>
+  <p>This website (exody.ai) does not use cookies, analytics pixels, or tracking beacons. The site loads fonts from Google Fonts; Google may see your IP address when requesting the font files. If you email us at <a href="mailto:hello@exody.ai">hello@exody.ai</a>, we receive only the content you choose to send.</p>
+
+  <h2>Children</h2>
+  <p>Exody is a tool for developers and is not directed at children under 13.</p>
 
   <h2>Changes</h2>
   <p>If this policy changes materially, we will update the effective date and note what changed. For questions, contact <a href="mailto:hello@exody.ai">hello@exody.ai</a>.</p>
