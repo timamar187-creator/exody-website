@@ -3,8 +3,10 @@
  * anchor + aperture mask, section connectors, corner marks, text reveals,
  * printed captions, loader, rulers.  One requestAnimationFrame drives it all.
  */
-import { createBubble } from './bubble.js?v=mxydrnaw';
-import { createRouterHero } from './router-hero.js?v=mxydrnaw';
+import { createBubble } from './bubble.js?v=mxyyh93g';
+import { createPilotHero } from './pilot-hero.js?v=mxyyh93g';
+import { createAssistantHero } from './assistant-hero.js?v=mxyyh93g';
+const HEROES = { pilot: createPilotHero, assistant: createAssistantHero };
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -495,7 +497,7 @@ const film = { cases: [] };
 function filmInit() {
   work.cases.forEach((c, i) => {
     const rh = $('.rhero', c);
-    if (rh) { film.cases[i] = { el: rh, rhero: createRouterHero(rh), n: 0, imgs: [], cur: -1, live: false }; return; }
+    if (rh) { film.cases[i] = { el: rh, rhero: HEROES[rh.dataset.hero](rh), n: 0, imgs: [], cur: -1, live: false }; return; }
     const el = $('.film', c);
     if (!el) return;
     const cv = $('canvas', el);
